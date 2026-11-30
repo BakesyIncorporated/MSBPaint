@@ -11,7 +11,7 @@ export function strokeSegment(
   ctx: CanvasRenderingContext2D,
   from: Point,
   to: Point,
-  style: StrokeStyle
+  style: StrokeStyle,
 ): void {
   ctx.strokeStyle = style.colour;
   ctx.lineWidth = style.width;

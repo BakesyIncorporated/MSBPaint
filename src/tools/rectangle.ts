@@ -3,7 +3,7 @@ import { applyOutlineStyle, createDragShapeTool } from "./dragShape";
 
 export const rectangleTool = createDragShapeTool(
   { name: "rectangle", label: "Rectangle", icon: "▭" },
-  drawRect
+  drawRect,
 );
 
 // TODO: support filled rectangles (outline + fill, fill only)
@@ -11,13 +11,8 @@ function drawRect(
   ctx: CanvasRenderingContext2D,
   from: Point,
   to: Point,
-  state: AppState
+  state: AppState,
 ): void {
   applyOutlineStyle(ctx, state);
-  ctx.strokeRect(
-    from.x,
-    from.y,
-    to.x - from.x,
-    to.y - from.y
-  );
+  ctx.strokeRect(from.x, from.y, to.x - from.x, to.y - from.y);
 }

@@ -3,7 +3,7 @@ import { applyOutlineStyle, createDragShapeTool } from "./dragShape";
 
 export const ellipseTool = createDragShapeTool(
   { name: "ellipse", label: "Ellipse", icon: "◯" },
-  drawEllipse
+  drawEllipse,
 );
 
 // TODO: support filled ellipses
@@ -11,7 +11,7 @@ function drawEllipse(
   ctx: CanvasRenderingContext2D,
   from: Point,
   to: Point,
-  state: AppState
+  state: AppState,
 ): void {
   const cx = (from.x + to.x) / 2;
   const cy = (from.y + to.y) / 2;
