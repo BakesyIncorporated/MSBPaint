@@ -4,7 +4,7 @@ import { hexToRgb } from "../core/colour";
 function colourMatch(
   data: Uint8ClampedArray,
   idx: number,
-  target: [number, number, number]
+  target: [number, number, number],
 ): boolean {
   return (
     data[idx] === target[0] &&
@@ -20,7 +20,7 @@ function readRgb(data: Uint8ClampedArray, idx: number): [number, number, number]
 function writeRgb(
   data: Uint8ClampedArray,
   idx: number,
-  rgb: [number, number, number]
+  rgb: [number, number, number],
 ): void {
   data[idx] = rgb[0];
   data[idx + 1] = rgb[1];
