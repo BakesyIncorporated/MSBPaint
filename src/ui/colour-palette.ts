@@ -1,14 +1,14 @@
 import { state, setPrimaryColour, setSecondaryColour, subscribe } from "../core/state";
 
-// Classic MS Paint colour palette (non-basic colours theme: jewel tones)
+// Classic MS Paint colour palette (non-basic colours theme: autumn harvest)
 const COLOURS = [
-  "#000000", "#808080", "#800000", "#e6c8d8",
-  "#008000", "#0f6e5f", "#2a2d7c", "#800080",
-  "#50c878", "#1b1f3b", "#e0a526", "#9b1b4a",
-  "#7b3fa0", "#804000",
+  "#000000", "#808080", "#800000", "#e8d2a8",
+  "#008000", "#556b2f", "#6b2d2d", "#800080",
+  "#a8b545", "#3b2a1e", "#cc7722", "#a63a2b",
+  "#8c5a3c", "#804000",
   "#ffffff", "#c0c0c0", "#ff0000", "#ffff00",
-  "#00ff00", "#f0c75e", "#0000ff", "#ff00ff",
-  "#bfe9e0", "#c4b5ec", "#f2a6c0", "#3a8fb7",
+  "#00ff00", "#e3b448", "#0000ff", "#ff00ff",
+  "#d9e0b8", "#c9a58a", "#e8a87c", "#4f7a73",
   "#e8708f", "#ff8040",
 ];
 
