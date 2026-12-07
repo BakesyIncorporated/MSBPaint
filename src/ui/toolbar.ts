@@ -14,7 +14,8 @@ function render(container: HTMLElement): void {
 
   for (const tool of getAllTools()) {
     const btn = document.createElement("button");
-    btn.className = "tool-button" + (state.activeTool === tool.name ? " active" : "");
+    btn.className = "tool-button";
+    btn.classList.toggle("active", state.activeTool === tool.name);
     btn.title = tool.label;
     btn.textContent = tool.icon;
     btn.addEventListener("click", () => setTool(tool.name));
@@ -26,7 +27,8 @@ function render(container: HTMLElement): void {
 
   for (const size of BRUSH_SIZES) {
     const btn = document.createElement("button");
-    btn.className = "brush-size-option" + (state.brushSize === size ? " active" : "");
+    btn.className = "brush-size-option";
+    btn.classList.toggle("active", state.brushSize === size);
     btn.title = `${size}px`;
 
     const dot = document.createElement("span");

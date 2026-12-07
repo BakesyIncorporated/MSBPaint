@@ -41,9 +41,7 @@ function render(container: HTMLElement): void {
   for (const colour of COLOURS) {
     const swatch = document.createElement("button");
     swatch.className = "colour-swatch";
-    if (colour === state.primaryColour) {
-      swatch.className += " active-primary";
-    }
+    swatch.classList.toggle("active-primary", colour === state.primaryColour);
     swatch.style.background = colour;
     swatch.title = colour;
 
