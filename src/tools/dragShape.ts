@@ -16,6 +16,13 @@ export function createDragShapeTool(
   let startPoint: Point | null = null;
   let savedImageData: ImageData | null = null;
 
+  // Restores the pre-drag snapshot and draws the shape from the start point to `point`.
+  function redraw(ctx: CanvasRenderingContext2D, point: Point, state: AppState): void {
+    if (!startPoint || !savedImageData) return;
+    ctx.putImageData(savedImageData, 0, 0);
+    draw(ctx, startPoint, point, state);
+  }
+
   return {
     ...meta,
 
@@ -25,15 +32,11 @@ export function createDragShapeTool(
     },
 
     onPointerMove(ctx: CanvasRenderingContext2D, point: Point, state: AppState): void {
-      if (!startPoint || !savedImageData) return;
-      ctx.putImageData(savedImageData, 0, 0);
-      draw(ctx, startPoint, point, state);
+      redraw(ctx, point, state);
     },
 
     onPointerUp(ctx: CanvasRenderingContext2D, point: Point, state: AppState): void {
-      if (!startPoint || !savedImageData) return;
-      ctx.putImageData(savedImageData, 0, 0);
-      draw(ctx, startPoint, point, state);
+      redraw(ctx, point, state);
       startPoint = null;
       savedImageData = null;
     },
