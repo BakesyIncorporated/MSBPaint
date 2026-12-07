@@ -80,8 +80,12 @@ function clampCanvasSize(size: number): number {
   return Math.min(MAX_CANVAS_SIZE, Math.max(MIN_CANVAS_SIZE, Math.round(size)));
 }
 
-function isCurrentSize(width: number, height: number): boolean {
-  return width === canvas.width && height === canvas.height;
+function currentSize(): CanvasSize {
+  return { width: canvas.width, height: canvas.height };
+}
+
+function isCurrentSize(size: CanvasSize): boolean {
+  return size.width === canvas.width && size.height === canvas.height;
 }
 
 // Resizes the canvas, keeping the existing drawing anchored at the top-left.
@@ -89,7 +93,7 @@ function isCurrentSize(width: number, height: number): boolean {
 export function resizeCanvas(width: number, height: number): void {
   width = clampCanvasSize(width);
   height = clampCanvasSize(height);
-  if (isCurrentSize(width, height)) return;
+  if (isCurrentSize({ width, height })) return;
 
   const snapshot = document.createElement("canvas");
   snapshot.width = canvas.width;
@@ -191,7 +195,7 @@ function initResizeHandle(): void {
     e.preventDefault();
     handle.setPointerCapture(e.pointerId);
     start = { x: e.clientX, y: e.clientY };
-    size = { width: canvas.width, height: canvas.height };
+    size = currentSize();
     showOutline(size);
     outline.style.display = "block";
   });
@@ -207,11 +211,12 @@ function initResizeHandle(): void {
     if (!start) return;
     start = null;
     outline.style.display = "none";
-    if (commit && !isCurrentSize(size.width, size.height)) {
+    if (commit && !isCurrentSize(size)) {
       resizeCanvas(size.width, size.height);
     } else {
       // Cancelled or unchanged: restore the previewed status bar size
-      setCanvasSize(canvas.width, canvas.height);
+      const { width, height } = currentSize();
+      setCanvasSize(width, height);
     }
   };
 
