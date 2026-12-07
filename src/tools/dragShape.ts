@@ -4,14 +4,14 @@ export type DrawShape = (
   ctx: CanvasRenderingContext2D,
   from: Point,
   to: Point,
-  state: AppState
+  state: AppState,
 ) => void;
 
 // Builds a click-and-drag shape tool: snapshots the canvas on press, restores
 // it and redraws the shape on every move, and commits the shape on release.
 export function createDragShapeTool(
   meta: Pick<DrawTool, "name" | "label" | "icon">,
-  draw: DrawShape
+  draw: DrawShape,
 ): DrawTool {
   let startPoint: Point | null = null;
   let savedImageData: ImageData | null = null;
@@ -43,7 +43,7 @@ export function createDragShapeTool(
 // Sets the outline colour and width a shape tool strokes with.
 export function applyOutlineStyle(
   ctx: CanvasRenderingContext2D,
-  state: AppState
+  state: AppState,
 ): void {
   ctx.strokeStyle = state.primaryColour;
   ctx.lineWidth = state.brushSize;

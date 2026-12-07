@@ -4,14 +4,14 @@ import { strokeSegment } from "./freehand";
 
 export const lineTool = createDragShapeTool(
   { name: "line", label: "Line", icon: "╲" },
-  drawLine
+  drawLine,
 );
 
 function drawLine(
   ctx: CanvasRenderingContext2D,
   from: Point,
   to: Point,
-  state: AppState
+  state: AppState,
 ): void {
   strokeSegment(ctx, from, to, {
     colour: state.primaryColour,
