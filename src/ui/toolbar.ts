@@ -33,9 +33,7 @@ function render(container: HTMLElement): void {
 
     const dot = document.createElement("span");
     dot.className = "brush-size-dot";
-    const dotSize = `${size}px`;
-    dot.style.width = dotSize;
-    dot.style.height = dotSize;
+    Object.assign(dot.style, { width: `${size}px`, height: `${size}px` });
     btn.appendChild(dot);
 
     btn.addEventListener("click", () => setBrushSize(size));
