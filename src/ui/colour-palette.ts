@@ -18,6 +18,13 @@ export function initColourPalette(): void {
   subscribe(() => render(container));
 }
 
+function createColourBox(className: string, colour: string): HTMLDivElement {
+  const box = document.createElement("div");
+  box.className = className;
+  box.style.background = colour;
+  return box;
+}
+
 function render(container: HTMLElement): void {
   container.innerHTML = "";
 
@@ -25,13 +32,8 @@ function render(container: HTMLElement): void {
   const activeDisplay = document.createElement("div");
   activeDisplay.className = "active-colours";
 
-  const primary = document.createElement("div");
-  primary.className = "active-colour-primary";
-  primary.style.background = state.primaryColour;
-
-  const secondary = document.createElement("div");
-  secondary.className = "active-colour-secondary";
-  secondary.style.background = state.secondaryColour;
+  const primary = createColourBox("active-colour-primary", state.primaryColour);
+  const secondary = createColourBox("active-colour-secondary", state.secondaryColour);
 
   activeDisplay.appendChild(secondary);
   activeDisplay.appendChild(primary);
