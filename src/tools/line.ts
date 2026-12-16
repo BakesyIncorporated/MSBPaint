@@ -1,6 +1,6 @@
 import { Point, AppState } from "../core/types";
 import { createDragShapeTool } from "./dragShape";
-import { brushStrokeStyle, strokeSegment } from "./freehand";
+import { brushStrokeStyle, strokeSegment } from "./stroke";
 
 export const lineTool = createDragShapeTool(
   { name: "line", label: "Line", icon: "╲" },
