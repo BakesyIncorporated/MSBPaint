@@ -1,5 +1,6 @@
 import { DrawTool, Point, AppState } from "../core/types";
 import { hexToRgb, readRgb, writeRgb } from "../core/colour";
+import { noop } from "./noop";
 
 // Offset of pixel (x, y) in RGBA image data: 4 bytes (R, G, B, A) per pixel.
 function pixelIndex(x: number, y: number, width: number): number {
@@ -51,6 +52,6 @@ export const bucketTool: DrawTool = {
     ctx.putImageData(imageData, 0, 0);
   },
 
-  onPointerMove(): void {},
-  onPointerUp(): void {},
+  onPointerMove: noop,
+  onPointerUp: noop,
 };
