@@ -1,6 +1,7 @@
 import { DrawTool, Point } from "../core/types";
 import { setPrimaryColour } from "../core/state";
 import { readRgb, rgbToHex } from "../core/colour";
+import { noop } from "./noop";
 
 export const eyedropperTool: DrawTool = {
   name: "eyedropper",
@@ -15,7 +16,7 @@ export const eyedropperTool: DrawTool = {
     pickColour(ctx, point);
   },
 
-  onPointerUp(): void {},
+  onPointerUp: noop,
 };
 
 function pickColour(ctx: CanvasRenderingContext2D, point: Point): void {
