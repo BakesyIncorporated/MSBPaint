@@ -7,9 +7,9 @@ export const brushTool = createFreehandTool({
 
   dab(ctx, point, state) {
     ctx.fillStyle = state.primaryColour;
-    const r = state.brushSize / 2;
+    const radius = state.brushSize / 2;
     ctx.beginPath();
-    ctx.arc(point.x, point.y, r, 0, Math.PI * 2);
+    ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
     ctx.fill();
   },
 
