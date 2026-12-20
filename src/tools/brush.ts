@@ -1,4 +1,5 @@
-import { brushStrokeStyle, createFreehandTool } from "./freehand";
+import { createFreehandTool } from "./freehand";
+import { brushStrokeStyle } from "./stroke";
 
 export const brushTool = createFreehandTool({
   name: "brush",
