@@ -10,7 +10,7 @@ export function initToolbar(): void {
 }
 
 function render(container: HTMLElement): void {
-  container.innerHTML = "";
+  container.replaceChildren();
 
   for (const tool of getAllTools()) {
     const btn = document.createElement("button");

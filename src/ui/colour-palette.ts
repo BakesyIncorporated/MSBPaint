@@ -26,7 +26,7 @@ function createColourBox(className: string, colour: string): HTMLDivElement {
 }
 
 function render(container: HTMLElement): void {
-  container.innerHTML = "";
+  container.replaceChildren();
 
   // Active colour display
   const activeDisplay = document.createElement("div");
