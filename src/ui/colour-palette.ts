@@ -35,8 +35,7 @@ function render(container: HTMLElement): void {
   const primary = createColourBox("active-colour-primary", state.primaryColour);
   const secondary = createColourBox("active-colour-secondary", state.secondaryColour);
 
-  activeDisplay.appendChild(secondary);
-  activeDisplay.appendChild(primary);
+  activeDisplay.append(secondary, primary);
   container.appendChild(activeDisplay);
 
   // Swatches
