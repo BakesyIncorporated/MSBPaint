@@ -1,4 +1,5 @@
 import { DrawTool, Point, AppState } from "../core/types";
+import { brushStrokeStyle } from "./stroke";
 
 export type DrawShape = (
   ctx: CanvasRenderingContext2D,
@@ -43,11 +44,16 @@ export function createDragShapeTool(
   };
 }
 
-// Sets the outline colour and width a shape tool strokes with.
+// Sets the outline colour and width a shape tool strokes with, taken from the
+// same brush stroke style the line tool uses. The line cap is deliberately not
+// applied: rectangle and ellipse outlines are closed paths, so a cap only shows
+// on a degenerate (zero-width or zero-height) shape, and setting it here would
+// change how those render.
 export function applyOutlineStyle(
   ctx: CanvasRenderingContext2D,
   state: AppState
 ): void {
-  ctx.strokeStyle = state.primaryColour;
-  ctx.lineWidth = state.brushSize;
+  const style = brushStrokeStyle(state);
+  ctx.strokeStyle = style.colour;
+  ctx.lineWidth = style.width;
 }
