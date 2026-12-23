@@ -46,9 +46,12 @@ export function createDragShapeTool(
 
 // Sets the outline colour and width a shape tool strokes with, taken from the
 // same brush stroke style the line tool uses. The line cap is deliberately not
-// applied: rectangle and ellipse outlines are closed paths, so a cap only shows
-// on a degenerate (zero-width or zero-height) shape, and setting it here would
-// change how those render.
+// applied, so rendering stays as it was: the shapes keep whatever lineCap the
+// last stroke left on the shared context (round from the line tool, square from
+// the eraser). strokeRect draws a closed subpath, so caps only show on a
+// zero-width or zero-height rectangle. drawEllipse does not call closePath(), so
+// its subpath stays open even though its ends meet, and the inherited cap can
+// show at that seam on any ellipse.
 export function applyOutlineStyle(
   ctx: CanvasRenderingContext2D,
   state: AppState
