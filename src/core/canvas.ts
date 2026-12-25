@@ -1,7 +1,7 @@
 import { state, setCanvasSize, setZoom } from "./state";
 import { CanvasSize, Point } from "./types";
 import { getActiveTool } from "../tools/registry";
-import { setStatusCoords, setStatusDimensions } from "../ui/status-text";
+import { setStatusCoords } from "../ui/status-text";
 
 let canvas: HTMLCanvasElement;
 let wrapper: HTMLElement;
@@ -27,9 +27,6 @@ export function initCanvas(): void {
   canvas.addEventListener("pointermove", onPointerMove);
   canvas.addEventListener("pointerup", onPointerUp);
   canvas.addEventListener("pointerleave", onPointerUp);
-
-  initResizeHandle();
-  initWheelZoom();
 }
 
 // Maps a pointer position on screen to a canvas pixel, undoing the zoom
@@ -71,20 +68,24 @@ export function getCanvas(): HTMLCanvasElement {
   return canvas;
 }
 
+export function getCanvasWrapper(): HTMLElement {
+  return wrapper;
+}
+
 export function clearCanvas(): void {
   ctx.fillStyle = state.secondaryColour;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
 
-function clampCanvasSize(size: number): number {
+export function clampCanvasSize(size: number): number {
   return Math.min(MAX_CANVAS_SIZE, Math.max(MIN_CANVAS_SIZE, Math.round(size)));
 }
 
-function currentSize(): CanvasSize {
+export function currentSize(): CanvasSize {
   return { width: canvas.width, height: canvas.height };
 }
 
-function isCurrentSize(size: CanvasSize): boolean {
+export function isCurrentSize(size: CanvasSize): boolean {
   return size.width === canvas.width && size.height === canvas.height;
 }
 
@@ -140,86 +141,4 @@ export function zoomOut(): void {
 
 export function resetZoom(): void {
   setZoomLevel(1);
-}
-
-// Ctrl+scroll wheel zooms, keeping the canvas pixel under the pointer in place
-function initWheelZoom(): void {
-  const area = canvas.closest<HTMLElement>(".canvas-area")!;
-
-  area.addEventListener(
-    "wheel",
-    (e) => {
-      if (!e.ctrlKey || e.deltaY === 0) return;
-      e.preventDefault();
-
-      const before = canvas.getBoundingClientRect();
-      const oldZoom = state.zoom;
-      if (e.deltaY < 0) zoomIn();
-      else zoomOut();
-      if (state.zoom === oldZoom) return;
-
-      const after = canvas.getBoundingClientRect();
-      const ratio = state.zoom / oldZoom;
-      area.scrollLeft += after.left - before.left + (e.clientX - before.left) * (ratio - 1);
-      area.scrollTop += after.top - before.top + (e.clientY - before.top) * (ratio - 1);
-    },
-    { passive: false },
-  );
-}
-
-function initResizeHandle(): void {
-  const outline = document.createElement("div");
-  outline.className = "canvas-resize-outline";
-  wrapper.appendChild(outline);
-
-  const handle = document.createElement("div");
-  handle.className = "canvas-resize-handle";
-  handle.title = "Drag to resize the canvas";
-  wrapper.appendChild(handle);
-
-  let start: Point | null = null;
-  let size: CanvasSize = { width: 0, height: 0 };
-
-  // Pointer movement is in screen pixels; divide by the zoom to get canvas pixels
-  const sizeFor = (e: PointerEvent): CanvasSize => ({
-    width: clampCanvasSize(canvas.width + (e.clientX - start!.x) / state.zoom),
-    height: clampCanvasSize(canvas.height + (e.clientY - start!.y) / state.zoom),
-  });
-
-  const showOutline = (s: CanvasSize) => {
-    outline.style.width = `${s.width}px`;
-    outline.style.height = `${s.height}px`;
-  };
-
-  handle.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    handle.setPointerCapture(e.pointerId);
-    start = { x: e.clientX, y: e.clientY };
-    size = currentSize();
-    showOutline(size);
-    outline.style.display = "block";
-  });
-
-  handle.addEventListener("pointermove", (e) => {
-    if (!start) return;
-    size = sizeFor(e);
-    showOutline(size);
-    setStatusDimensions(size.width, size.height);
-  });
-
-  const finish = (commit: boolean) => {
-    if (!start) return;
-    start = null;
-    outline.style.display = "none";
-    if (commit && !isCurrentSize(size)) {
-      resizeCanvas(size.width, size.height);
-    } else {
-      // Cancelled or unchanged: restore the previewed status bar size
-      const { width, height } = currentSize();
-      setCanvasSize(width, height);
-    }
-  };
-
-  handle.addEventListener("pointerup", () => finish(true));
-  handle.addEventListener("pointercancel", () => finish(false));
 }
